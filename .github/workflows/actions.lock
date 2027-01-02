@@ -27,7 +27,8 @@ workflows:
     '.github/workflows/push-email-notify.yml':
         - 'hyperpolymath/smtp-notify-action@v0.5.0'
     '.github/workflows/scorecard.yml': []
-    '.github/workflows/secret-scanner.yml': []
+    '.github/workflows/secret-scanner.yml':
+        - 'metadatastician/standards@fcb566cfb8a86cea2d3666bf65a4f177a49b1313'
     '.github/workflows/verify-tlaplus.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
@@ -96,3 +97,10 @@ dependencies:
         commit: 'sha1-c1c9fa07992a02c1fd3d67a0dc1b08cccb852aef'
         owner_id: 6759885
         repo_id: 1352485172
+    'metadatastician/standards@fcb566cfb8a86cea2d3666bf65a4f177a49b1313':
+        ref: 'fcb566cfb8a86cea2d3666bf65a4f177a49b1313'
+        commit: 'sha1-fcb566cfb8a86cea2d3666bf65a4f177a49b1313'
+        owner_id: 297579217
+        repo_id: 1116521501
+        uses:
+            - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
