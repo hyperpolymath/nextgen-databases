@@ -90,10 +90,10 @@ validate-a2ml:
 
 # Check template residue (Issue #42)
 check-template-debt:
-    @echo "Checking for {{PLACEHOLDER}} tokens..."
-    @grep -R "{{PLACEHOLDER}}" --include="*.a2ml" --include="*.adoc" . | grep -v ".git" | wc -l | xargs -I{} sh -c 'if [ {} -eq 0 ]; then echo "  [OK] 0 placeholder files"; else echo "  [FAIL] {} files with placeholders"; exit 1; fi'
-    @echo "Checking for {{PROJECT_*}} tokens (excluding reject-if-contains)..."
-    @grep -R "{{PROJECT" --include="*.a2ml" . | grep -v ".git" | grep -v "reject-if-contains" | wc -l | xargs -I{} sh -c 'if [ {} -eq 0 ]; then echo "  [OK] 0 project placeholder files"; else echo "  [FAIL] {} files"; exit 1; fi'
+    @echo "Checking for {{{{PLACEHOLDER}}}} tokens..."
+    @grep -R "{{{{PLACEHOLDER}}}}" --include="*.a2ml" --include="*.adoc" . | grep -v ".git" | wc -l | xargs -I{} sh -c 'if [ {} -eq 0 ]; then echo "  [OK] 0 placeholder files"; else echo "  [FAIL] {} files with placeholders"; exit 1; fi'
+    @echo "Checking for {{{{PROJECT_*}}}} tokens (excluding reject-if-contains)..."
+    @grep -R "{{{{PROJECT" --include="*.a2ml" . | grep -v ".git" | grep -v "reject-if-contains" | wc -l | xargs -I{} sh -c 'if [ {} -eq 0 ]; then echo "  [OK] 0 project placeholder files"; else echo "  [FAIL] {} files"; exit 1; fi'
 
 # Check ReScript/TS migration (Issue #42)
 check-rescript-ts:
